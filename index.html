@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="面向 8-10 岁儿童的离线 AI 互动探险营" />
+  <title>AI 探险营｜7 天游学互动课堂</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="brand" data-route="home" aria-label="返回首页">
+      <span class="brand-orb">✦</span><span>AI 探险营</span>
+    </button>
+    <nav class="nav" aria-label="主导航">
+      <button data-route="map">探险地图</button>
+      <button data-route="passport">知识护照</button>
+      <button data-route="guide">教师指南</button>
+    </nav>
+    <button class="sound-button" id="soundButton" type="button" aria-pressed="false">♫ 音效：关</button>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <template id="teamBarTemplate">
+    <section class="team-bar" aria-label="课堂队伍记分板">
+      <div class="team-bar-title"><span class="tiny-spark">✦</span>课堂队伍模式 <small>教师点击星星即可计分</small></div>
+      <div class="teams">
+        <div class="team red" data-team="red"><span>红队</span><button class="score-adjust" data-delta="-1" aria-label="红队扣 1 分">−</button><strong>0</strong><button class="score-adjust" data-delta="1" aria-label="红队加 1 分">＋</button></div>
+        <div class="team blue" data-team="blue"><span>蓝队</span><button class="score-adjust" data-delta="-1" aria-label="蓝队扣 1 分">−</button><strong>0</strong><button class="score-adjust" data-delta="1" aria-label="蓝队加 1 分">＋</button></div>
+        <div class="team yellow" data-team="yellow"><span>黄队</span><button class="score-adjust" data-delta="-1" aria-label="黄队扣 1 分">−</button><strong>0</strong><button class="score-adjust" data-delta="1" aria-label="黄队加 1 分">＋</button></div>
+        <div class="team green" data-team="green"><span>绿队</span><button class="score-adjust" data-delta="-1" aria-label="绿队扣 1 分">−</button><strong>0</strong><button class="score-adjust" data-delta="1" aria-label="绿队加 1 分">＋</button></div>
+      </div>
+    </section>
+  </template>
+
+  <dialog id="glossaryDialog" class="dialog">
+    <button class="dialog-close" data-close-dialog aria-label="关闭">×</button>
+    <div id="glossaryContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
